@@ -77,6 +77,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
 .styles p{color:var(--mute);font-size:15.5px;margin:6px 0 10px}
 .go{background:none;border:0;padding:8px 0;min-height:44px;color:var(--gold);font:500 15px "Jost",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,76px);align-items:start}
+.tt .intro{color:var(--mute);margin:16px 0 24px;max-width:30em}
+.feed{min-height:120px}
+.feed .tiktok-embed{margin:0;padding:0;border:0}
+.feed .tiktok-embed section a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);text-decoration:none}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:center}
 .pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:clamp(440px,48vw,620px)}
 .pics img{width:100%;height:100%;object-fit:cover;border-radius:3px}
@@ -107,7 +112,7 @@ dialog::backdrop{background:rgba(8,5,3,.95)}
 .nav:hover{border-color:var(--gold)}
 .prev{left:14px}.next{right:14px}
 .x{position:absolute;top:12px;right:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(18,12,8,.7);color:var(--ink);font:500 15px "Jost",system-ui,sans-serif;cursor:pointer}
-@media(max-width:900px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .p2{display:none}.grid{columns:2}.bts,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.reel{max-width:400px}}
+@media(max-width:900px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .p2{display:none}.grid{columns:2}.bts,.about,.tt,.contact .wrap{grid-template-columns:minmax(0,1fr)}.reel{max-width:400px}}
 @media(max-width:600px){.top{padding-block:8px}.links .opt{display:none}.links{gap:4px 16px;flex-wrap:nowrap}.brand{font-size:21px}.top .btn{padding:0 16px}.hero{grid-template-columns:minmax(0,1fr);height:calc(100svh - 63px);min-height:520px}.hero .p3{display:none}.grid{column-gap:10px}.tile{margin-bottom:10px}.styles{grid-template-columns:minmax(0,1fr)}.pics{height:440px}.lb{padding:60px 8px 14px}.nav{top:auto;bottom:62px;transform:none}.lbbar{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img,.btn,.ways .arr{transition:none}}
 </style>
@@ -118,6 +123,7 @@ dialog::backdrop{background:rgba(8,5,3,.95)}
   <nav class="links" aria-label="Main">
     <a href="#work">Work</a>
     <a class="opt" href="#behind">Behind the lens</a>
+    <a class="opt" href="#tiktok">TikTok</a>
     <a class="opt" href="#about">About</a>
     <a class="btn pink" href="https://wa.me/2207373283" target="_blank" rel="noopener">Book a shoot</a>
   </nav>
@@ -168,7 +174,22 @@ dialog::backdrop{background:rgba(8,5,3,.95)}
     </div>
   </section>
 
-  <section class="band" id="about">
+  <section class="band" id="tiktok">
+    <div class="wrap tt">
+      <div>
+        <h2>Latest on TikTok</h2>
+        <p class="intro">New shoots, edits and behind-the-scenes clips go up on TikTok first. Her newest videos show here automatically.</p>
+        <a class="btn ghost follow" href="https://www.tiktok.com/@khadijah0143" target="_blank" rel="noopener">Follow @khadijah0143</a>
+      </div>
+      <div class="feed">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@khadijah0143" data-unique-id="khadijah0143" data-embed-type="creator" style="max-width:780px;min-width:288px;">
+          <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@khadijah0143?refer=creator_embed">Watch @khadijah0143 on TikTok</a></section>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="about">
     <div class="wrap about">
       <div class="pics">
         <img class="big" src="p28.jpg" alt="Khadijah in a teal striped outfit and black headscarf" width="810" height="1080" loading="lazy">
@@ -331,5 +352,6 @@ dialog::backdrop{background:rgba(8,5,3,.95)}
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(sync, 200); });
 }
 </script>
+<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
